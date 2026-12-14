@@ -1,0 +1,197 @@
+{
+  "status": "passed",
+  "prepared_date_kst": "2026-11-21",
+  "auditor": "independent source transforms, metric calculations and checkpoint replay",
+  "raw_calendar_months": 285,
+  "observed_ice_months": 250,
+  "eligible_case_identity": 154,
+  "primary_evaluation_months": 34,
+  "causal_historical_residuals_and_features_verified": true,
+  "future_target_perturbation_invariance": true,
+  "same_full_and_ablation_case_cohort": true,
+  "scored_outer_training_n_range": [
+    120,
+    153
+  ],
+  "inner_validation_cases": 24,
+  "metric_rows_recomputed": 69,
+  "selection_rows_checked": 408,
+  "max_validation_selection_rmse_difference_mm": 0.0,
+  "representative_checkpoint_replays": [
+    {
+      "target_month": "2023-03",
+      "model": "Hybrid XGBoost (full climate)",
+      "seed": 42,
+      "alpha": 0.5,
+      "absolute_prediction_difference_mm": 3.597122599785507e-14
+    },
+    {
+      "target_month": "2023-03",
+      "model": "Hybrid LSTM (full climate)",
+      "seed": 42,
+      "alpha": 0.5,
+      "absolute_prediction_difference_mm": 8.198246859159042e-09
+    },
+    {
+      "target_month": "2023-03",
+      "model": "Hybrid XGBoost (sea/calendar ablation)",
+      "seed": 42,
+      "alpha": 0.5,
+      "absolute_prediction_difference_mm": 7.460698725481052e-14
+    },
+    {
+      "target_month": "2023-03",
+      "model": "Hybrid LSTM (sea/calendar ablation)",
+      "seed": 42,
+      "alpha": 0.5,
+      "absolute_prediction_difference_mm": 9.860698479968732e-09
+    },
+    {
+      "target_month": "2025-12",
+      "model": "Hybrid XGBoost (full climate)",
+      "seed": 42,
+      "alpha": 1.0,
+      "absolute_prediction_difference_mm": 4.840572387365683e-13
+    },
+    {
+      "target_month": "2025-12",
+      "model": "Hybrid LSTM (full climate)",
+      "seed": 42,
+      "alpha": 1.0,
+      "absolute_prediction_difference_mm": 4.103347883699371e-09
+    },
+    {
+      "target_month": "2025-12",
+      "model": "Hybrid XGBoost (sea/calendar ablation)",
+      "seed": 42,
+      "alpha": 1.0,
+      "absolute_prediction_difference_mm": 3.5207392556912964e-12
+    },
+    {
+      "target_month": "2025-12",
+      "model": "Hybrid LSTM (sea/calendar ablation)",
+      "seed": 42,
+      "alpha": 1.0,
+      "absolute_prediction_difference_mm": 7.315864802848182e-09
+    }
+  ],
+  "final_full_history_checks": [
+    {
+      "model": "Hybrid XGBoost (full climate)",
+      "seed": 42,
+      "alpha": 1.0,
+      "selected_iterations": 81,
+      "train_n": 154,
+      "inner_train_n": 130,
+      "validation_n": 24,
+      "checkpoint_replayed_finite": true,
+      "held_out_score_claimed": false
+    },
+    {
+      "model": "Hybrid LSTM (full climate)",
+      "seed": 42,
+      "alpha": 1.0,
+      "selected_iterations": 10,
+      "train_n": 154,
+      "inner_train_n": 130,
+      "validation_n": 24,
+      "checkpoint_replayed_finite": true,
+      "held_out_score_claimed": false
+    },
+    {
+      "model": "Hybrid XGBoost (full climate)",
+      "seed": 7,
+      "alpha": 1.0,
+      "selected_iterations": 84,
+      "train_n": 154,
+      "inner_train_n": 130,
+      "validation_n": 24,
+      "checkpoint_replayed_finite": true,
+      "held_out_score_claimed": false
+    },
+    {
+      "model": "Hybrid LSTM (full climate)",
+      "seed": 7,
+      "alpha": 0.25,
+      "selected_iterations": 66,
+      "train_n": 154,
+      "inner_train_n": 130,
+      "validation_n": 24,
+      "checkpoint_replayed_finite": true,
+      "held_out_score_claimed": false
+    },
+    {
+      "model": "Hybrid XGBoost (full climate)",
+      "seed": 123,
+      "alpha": 1.0,
+      "selected_iterations": 71,
+      "train_n": 154,
+      "inner_train_n": 130,
+      "validation_n": 24,
+      "checkpoint_replayed_finite": true,
+      "held_out_score_claimed": false
+    },
+    {
+      "model": "Hybrid LSTM (full climate)",
+      "seed": 123,
+      "alpha": 0.5,
+      "selected_iterations": 75,
+      "train_n": 154,
+      "inner_train_n": 130,
+      "validation_n": 24,
+      "checkpoint_replayed_finite": true,
+      "held_out_score_claimed": false
+    }
+  ],
+  "frozen_protocol_hash_verified": true,
+  "metadata_and_input_hashes_verified": true,
+  "comparison_status": "Development retrospective comparison. The old scores on these 34 target months were already observed; this is not an untouched external test.",
+  "limits": [
+    "Alpha zero exactly returns the seasonal benchmark and is not learned positive forecasting skill.",
+    "This is development evidence on an already-inspected comparison period, not a new untouched test.",
+    "No claim of physical causality follows from model or ablation score differences.",
+    "Revised retrospective snapshots do not reconstruct publication-time availability."
+  ],
+  "main_method_semantically_identical_after_predeclared_holdout_addition": true,
+  "additional_fixed_2026_january_june_check": {
+    "status": "passed",
+    "n": 6,
+    "weights_scalers_alpha_unchanged": true,
+    "baseline_updates_only_from_prior_observations": true,
+    "source_input_hashes_verified": true,
+    "fitted_through": "2025-12",
+    "results": [
+      {
+        "model": "Hybrid LSTM (full climate)",
+        "n": 6,
+        "fixed_checkpoint_replayed": true,
+        "max_prediction_difference_mm": 1.669936355863655e-08,
+        "mae_mm": 1.6672866615413333,
+        "rmse_mm": 2.072482014043012,
+        "bias_mm": -0.5234845284949999,
+        "r2": 0.29764603917370724
+      },
+      {
+        "model": "Hybrid XGBoost (full climate)",
+        "n": 6,
+        "fixed_checkpoint_replayed": true,
+        "max_prediction_difference_mm": 3.68771679859492e-12,
+        "mae_mm": 1.7051193535766664,
+        "rmse_mm": 2.099954163878416,
+        "bias_mm": -0.1541648970270001,
+        "r2": 0.27890227358348807
+      },
+      {
+        "model": "Seasonal month mean",
+        "n": 6,
+        "fixed_checkpoint_replayed": true,
+        "max_prediction_difference_mm": 1.923350367860621e-12,
+        "mae_mm": 1.6490424184846664,
+        "rmse_mm": 2.130380563580058,
+        "bias_mm": -0.5177666983226664,
+        "r2": 0.25785480867493105
+      }
+    ],
+    "interpretation": "Small conditional one-step fixed-model diagnostic; six serial months do not establish broad generalization. MAE and RMSE must both be reported."
+  }
+}

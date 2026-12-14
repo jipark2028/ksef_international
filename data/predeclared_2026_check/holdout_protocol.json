@@ -1,0 +1,14 @@
+{
+  "predeclared_before_viewing_improved_or_2026_scores": true,
+  "period": [
+    "2026-01",
+    "2026-06"
+  ],
+  "n": 6,
+  "design": "Keep154-case final models and selected alpha/scalers fixed. Update only observed preceding-month inputs and causal seasonal baseline. No refitting or tuning on2026 targets.",
+  "main_training_period_unchanged": "2002-04 through2025-12",
+  "small_sample_limit": "Six months cannot establish stable generalization.",
+  "sources": "Same frozen CU2026rel2,GFZ2026-10-07 and GISTEMP2026-11-19 snapshots; July omitted as potentially partial.",
+  "extended_calendar_months": 291,
+  "six_month_inputs_complete": true
+}

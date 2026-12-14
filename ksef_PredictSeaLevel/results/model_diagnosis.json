@@ -1,0 +1,222 @@
+{
+  "test_diagnosis_is_descriptive_not_model_selection": true,
+  "recommendation_data_cutoff": "2023-02-01",
+  "test_prediction_distribution": {
+    "Historical monthly mean": {
+      "n": 34,
+      "observed_sd_mm": 3.2477815531274357,
+      "prediction_sd_mm": 0.01870145482320015,
+      "prediction_to_actual_sd_ratio": 0.005758224350154238,
+      "observed_range_mm": [
+        -5.03333333333,
+        6.56666666667
+      ],
+      "prediction_range_mm": [
+        0.265177548683,
+        0.343322109989
+      ],
+      "rmse_mm": 3.209435895601249,
+      "actual_prediction_correlation": -0.3025291687439784,
+      "r2": -0.006117648016447985
+    },
+    "LSTM": {
+      "n": 34,
+      "observed_sd_mm": 3.2477815531274357,
+      "prediction_sd_mm": 0.9323022492505697,
+      "prediction_to_actual_sd_ratio": 0.28705817617346024,
+      "observed_range_mm": [
+        -5.03333333333,
+        6.56666666667
+      ],
+      "prediction_range_mm": [
+        -2.42690682411,
+        3.17090630531
+      ],
+      "rmse_mm": 3.0779224184843668,
+      "actual_prediction_correlation": 0.27700420578364254,
+      "r2": 0.07464858494416382
+    },
+    "Last-year monthly change": {
+      "n": 34,
+      "observed_sd_mm": 3.2477815531274357,
+      "prediction_sd_mm": 3.1745305303207485,
+      "prediction_to_actual_sd_ratio": 0.977445828295887,
+      "observed_range_mm": [
+        -5.03333333333,
+        6.56666666667
+      ],
+      "prediction_range_mm": [
+        -5.03333333333,
+        6.93333333333
+      ],
+      "rmse_mm": 2.6928812593807843,
+      "actual_prediction_correlation": 0.6381248842683811,
+      "r2": 0.2916861016069827
+    },
+    "Matched eligible training mean": {
+      "n": 34,
+      "observed_sd_mm": 3.2477815531274357,
+      "prediction_sd_mm": 0.04285303335118748,
+      "prediction_to_actual_sd_ratio": 0.013194555314202815,
+      "observed_range_mm": [
+        -5.03333333333,
+        6.56666666667
+      ],
+      "prediction_range_mm": [
+        0.117759562842,
+        0.305989583333
+      ],
+      "rmse_mm": 3.2232900636143005,
+      "actual_prediction_correlation": -0.30833522645113765,
+      "r2": -0.014822609546587318
+    },
+    "Seasonal month mean": {
+      "n": 34,
+      "observed_sd_mm": 3.2477815531274357,
+      "prediction_sd_mm": 2.481578833224973,
+      "prediction_to_actual_sd_ratio": 0.7640842811103932,
+      "observed_range_mm": [
+        -5.03333333333,
+        6.56666666667
+      ],
+      "prediction_range_mm": [
+        -3.11111111111,
+        4.83814102564
+      ],
+      "rmse_mm": 2.030498131189519,
+      "actual_prediction_correlation": 0.7728942377169757,
+      "r2": 0.5972861704934418
+    },
+    "XGBoost": {
+      "n": 34,
+      "observed_sd_mm": 3.2477815531274357,
+      "prediction_sd_mm": 1.3200842517545328,
+      "prediction_to_actual_sd_ratio": 0.4064572170758726,
+      "observed_range_mm": [
+        -5.03333333333,
+        6.56666666667
+      ],
+      "prediction_range_mm": [
+        -1.80655896664,
+        3.53793668747
+      ],
+      "rmse_mm": 2.782834754585535,
+      "actual_prediction_correlation": 0.503059941170448,
+      "r2": 0.24357444458442445
+    },
+    "Zero change": {
+      "n": 34,
+      "observed_sd_mm": 3.2477815531274357,
+      "prediction_sd_mm": 0.0,
+      "prediction_to_actual_sd_ratio": 0.0,
+      "observed_range_mm": [
+        -5.03333333333,
+        6.56666666667
+      ],
+      "prediction_range_mm": [
+        0.0,
+        0.0
+      ],
+      "rmse_mm": 3.232323725536558,
+      "actual_prediction_correlation": null,
+      "r2": -0.020518907919283125
+    }
+  },
+  "lstm_selection": {
+    "7": {
+      "n": 34,
+      "median_epochs": 1.0,
+      "minimum": 1,
+      "maximum": 35,
+      "epochs_le_1": 19,
+      "epochs_le_5": 26,
+      "epochs_le_15": 29
+    },
+    "42": {
+      "n": 34,
+      "median_epochs": 13.0,
+      "minimum": 1,
+      "maximum": 211,
+      "epochs_le_1": 14,
+      "epochs_le_5": 15,
+      "epochs_le_15": 18
+    },
+    "123": {
+      "n": 34,
+      "median_epochs": 33.0,
+      "minimum": 6,
+      "maximum": 188,
+      "epochs_le_1": 0,
+      "epochs_le_5": 0,
+      "epochs_le_15": 1
+    }
+  },
+  "pre_2023_historical_seasonality": {
+    "n": 251,
+    "start": "2002-04-01",
+    "end": "2023-02-01",
+    "calendar_month_eta_squared_in_sample": 0.6550031842437384,
+    "expanding_prior_only_calendar_mean_r2": 0.595323633128763,
+    "expanding_prior_only_calendar_mean_rmse_mm": 1.886060920058288,
+    "raw_delta_lag1_correlation": 0.38973671926630044,
+    "raw_delta_lag12_correlation": 0.6309141976610428,
+    "causal_calendar_residual_lag1_correlation": -0.31743454850423003,
+    "causal_calendar_residual_lag12_correlation": -0.03019992956646237,
+    "monthly_climatology_range_mm": [
+      -3.113492063492714,
+      4.637698412698429
+    ]
+  },
+  "test_feature_distribution_shift": {
+    "temperature_anomaly_c": {
+      "mean_fraction_of_lags_outside_training_lag_range": 0.02941176470588235,
+      "max_fraction_of_lags_outside_training_lag_range": 0.08333333333333333,
+      "mean_forecast_window_mean_z_vs_training": 1.7698404770771512
+    },
+    "greenland_mass_anomaly_gt": {
+      "mean_fraction_of_lags_outside_training_lag_range": 0.1715686274509804,
+      "max_fraction_of_lags_outside_training_lag_range": 0.25,
+      "mean_forecast_window_mean_z_vs_training": -1.3738091795175915
+    },
+    "antarctica_mass_anomaly_gt": {
+      "mean_fraction_of_lags_outside_training_lag_range": 0.0,
+      "max_fraction_of_lags_outside_training_lag_range": 0.0,
+      "mean_forecast_window_mean_z_vs_training": -1.186394238607116
+    }
+  },
+  "sample_constraint": {
+    "raw_calendar_months": 285,
+    "observed_ice_months": 250,
+    "eligible_12month_cases": 154,
+    "training_at_evaluated_origins": [
+      120,
+      153
+    ],
+    "feature_values_per_XGBoost_sample": 36,
+    "lstm_hidden_units": 8,
+    "structurally_missing_inputs": [
+      "target month sin/cos or month indicators",
+      "lagged sea-level changes or levels"
+    ]
+  },
+  "interpretation": {
+    "supported": [
+      "The main models receive no explicit calendar phase or past sea-level information, while the leading baseline explicitly uses calendar month.",
+      "Pre-evaluation data alone show a strong repeatable monthly signal, so known calendar features are justified without tuning on evaluation outcomes.",
+      "Both current models compress the observed prediction amplitude; LSTM predictions are especially close to zero/mean.",
+      "Only154 complete supervised cases remain from285calendar rows; contemporaneous data and12monthwindows overlap.",
+      "Absolute ice-mass anomalies contain long trends and forecast windows can differ in level from earlier training windows."
+    ],
+    "not_established": [
+      "No ablation currently proves climate predictors add or remove skill beyond seasonal/sea-history features.",
+      "The observed shortfall does not show climate or ice has no physical effect on global sea level.",
+      "The evaluation34months have already been inspected; revised results are development comparisons rather than a newly untouched test."
+    ],
+    "historically_supported_changes": [
+      "Add known target-month seasonal encodings.",
+      "Add previous observed sea-level changes or prior-only seasonal residual lags.",
+      "Predict a residual correction to a prior-only seasonal benchmark; select correction shrinkage on strictly earlier validation.",
+      "Compare matched-cohort sea-history/seasonality-only and full climate models to measure incremental ice/temperature value."
+    ]
+  }
+}

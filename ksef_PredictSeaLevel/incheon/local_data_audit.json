@@ -1,0 +1,17 @@
+{
+  "status": "Candidate local target only; no Incheon model or exposure computation has been performed.",
+  "station_id": 956,
+  "source_url": "https://psmsl.org/data/obtaining/stations/956.php",
+  "download_url": "https://psmsl.org/data/obtaining/rlr.monthly.data/956.rlrdata",
+  "format_notes": "https://psmsl.org/data/obtaining/notes.php",
+  "datum_notes": "https://psmsl.org/data/obtaining/rlr.diagrams/956.php",
+  "calendar_months": 780,
+  "observed_values": 753,
+  "missing_values": 27,
+  "quality_flag_counts": {
+    "000": 780
+  },
+  "datum": "Already converted RLR series. Arbitrary local reference, not a terrain height. Do not add datum corrections again.",
+  "raw_sha256": "0da382a6cd7010401590535783925c728b94d78d9837138570a362773919c53c",
+  "gauge_history": "1974 relocation; new gauge1998/1999; station documents2026 L2 quality-control revision."
+}

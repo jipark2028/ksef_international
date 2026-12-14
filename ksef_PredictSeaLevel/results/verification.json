@@ -1,0 +1,21 @@
+{
+  "raw_calendar_months": 285,
+  "observed_ice_months": 250,
+  "missing_ice_months": 35,
+  "eligible_examples": 154,
+  "test_origins": 34,
+  "minimum_outer_training_examples": 120,
+  "maximum_outer_training_examples": 153,
+  "validation_examples": 24,
+  "minimum_inner_training_examples": 96,
+  "evaluation_models": 408,
+  "final_full_history_models": 6,
+  "primary_prediction_rows": 374,
+  "seed_prediction_rows": 408,
+  "baseline_identity_checked": true,
+  "same_full_and_ablation_cohort": true,
+  "no_outer_test_tuning": true,
+  "frozen_main_method_unchanged_after_holdout_amendment": true,
+  "frozen_protocol_bytes_changed_only_for_predeclared_addition": true,
+  "generic_forecast_features_match_all_154_training_examples": true
+}

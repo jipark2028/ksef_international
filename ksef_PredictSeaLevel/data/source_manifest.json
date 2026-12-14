@@ -1,0 +1,75 @@
+{
+  "prepared_date_kst": "2026-11-21",
+  "sources": [
+    {
+      "file": "inputs/cu_gmsl_2026rel2_seasons_retained.txt",
+      "url": "https://sealevel.colorado.edu/data/2026rel2-0",
+      "note": "Provider Raw Data (ASCII), 2026_rel2; seasonal cycle retained; exact header: 2026_rel2 w/ GIA removed (mm).",
+      "bytes": 34561,
+      "sha256": "862cd6728dba3751724250ed45d3b62bcfa2552fbc2ae605bf7d90f4b0472136"
+    },
+    {
+      "file": "inputs/nasa_gistemp_snapshot.csv",
+      "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+      "note": "NASA GISTEMP v4 monthly anomalies; source snapshot retained from 2026-11-19.",
+      "bytes": 12887,
+      "sha256": "a7b1939db2e7e484c798e925e0f07f8184356c52ac0e7ce264adcd0f25e81253"
+    },
+    {
+      "file": "inputs/nasa_sea_level_monthly_1999_2025.csv",
+      "url": "https://zenodo.org/records/18649998",
+      "note": "Previously prepared monthly means of observation column 2; original source already 60-day Gaussian smoothed.",
+      "bytes": 5340,
+      "sha256": "a07442258dd107f12f6c1e6a5ecd7cc675b6a4ec7ee4e4d569103d36a7f0162a"
+    },
+    {
+      "file": "inputs/nasa_gmsl_observations_2026_02_05.txt",
+      "url": "https://zenodo.org/records/18649998/files/GMSL_extrap_1993_2050.2026_02_05.txt?download=1",
+      "note": "Fixed NASA/JPL observation snapshot and header; only observed column 2 used in the prepared monthly table.",
+      "bytes": 72451,
+      "sha256": "98e4ffcca4e9d7a27abaadd04e88a75aa0d967bbcddfd3284c5e5eeb87e6aa4a"
+    },
+    {
+      "file": "inputs/greenland_ice_mass_monthly.csv",
+      "url": "https://isdc-data.gfz.de/grace/GravIS/COST-G/Level-3/ICE/GIS/GRAVIS-3_COSTG_0200_GIS_BAVE_AWI_0001.asc",
+      "note": "Verified calendar-bin table from source snapshot retained from 2026-11-12.",
+      "bytes": 12916,
+      "sha256": "d102258f3f27043fe5e0dcbe2d393dac50d291718b21c9ac29945f8c57928ec0"
+    },
+    {
+      "file": "inputs/antarctica_ice_mass_monthly.csv",
+      "url": "https://isdc-data.gfz.de/grace/GravIS/COST-G/Level-3/ICE/AIS/GRAVIS-3_COSTG_0200_AIS_BAVE_AWI_0001.asc",
+      "note": "Verified calendar-bin table from source snapshot retained from 2026-11-12.",
+      "bytes": 12850,
+      "sha256": "d8fdb00bbdff81dc397776da15c6cc195cdef791eca629bb2e65b6e7ee077546"
+    },
+    {
+      "file": "inputs/greenland_costg.asc",
+      "url": "https://isdc-data.gfz.de/grace/GravIS/COST-G/Level-3/ICE/GIS/GRAVIS-3_COSTG_0200_GIS_BAVE_AWI_0001.asc",
+      "note": "Native GFZ raw snapshot with metadata and source fields.",
+      "bytes": 42211,
+      "sha256": "c12887e8c93841c5f39a5dd0490c4ed702fc9c4b82255badbe6495ab3be41a63"
+    },
+    {
+      "file": "inputs/antarctica_costg.asc",
+      "url": "https://isdc-data.gfz.de/grace/GravIS/COST-G/Level-3/ICE/AIS/GRAVIS-3_COSTG_0200_AIS_BAVE_AWI_0001.asc",
+      "note": "Native GFZ raw snapshot with metadata and source fields.",
+      "bytes": 126077,
+      "sha256": "35e179a47fcfdc92fa9d873a113d90552ab7fc64bb578275e10c64988b19cf99"
+    }
+  ],
+  "sea_level_documentation": [
+    "https://sealevel.colorado.edu/data/2026rel2-0",
+    "https://sealevel.colorado.edu/data-processing-methods"
+  ],
+  "temperature_documentation": "https://data.giss.nasa.gov/gistemp/data_v4.html",
+  "ice_documentation": [
+    "https://gravis.gfz.de/gis",
+    "https://gravis.gfz.de/ais",
+    "https://doi.org/10.5880/COST-G.GRAVIS_02_L3_ICE"
+  ],
+  "notes": [
+    "Copied source snapshots retain their original revision state.",
+    "No original artifacts changed."
+  ]
+}

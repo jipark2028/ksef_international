@@ -1,0 +1,21 @@
+{
+  "pages": 6,
+  "main_development_n": 34,
+  "main_rmse_mm": {
+    "Seasonal month mean": 2.03049813119,
+    "XGBoost": 2.78283475459,
+    "Hybrid XGBoost (full climate)": 2.04265769377,
+    "LSTM": 3.07792241848,
+    "Hybrid LSTM (full climate)": 1.97682298037
+  },
+  "holdout_n": 6,
+  "local_analysis_status": "Planned; candidate source data only",
+  "figures": [
+    "01_before_after_rmse.png",
+    "02_improved_predictions.png",
+    "03_climate_ablation.png",
+    "04_2026_fixed_model_check.png",
+    "05_incheon_research_design.png",
+    "06_incheon_observed_record.png"
+  ]
+}

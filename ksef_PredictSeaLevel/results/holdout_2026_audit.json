@@ -1,0 +1,34 @@
+{
+  "check": "Predeclared fixed-model 2026 January-June check",
+  "n": 6,
+  "models": "Final FULL XGBoost and LSTM, seed42, fitted through December2025 on154examples",
+  "training_rerun": false,
+  "weights_updated": false,
+  "scalers_updated": false,
+  "alpha_updated": false,
+  "updated_information": "Only actual previous-month inputs and causal historical seasonal baseline are advanced.",
+  "model_hashes": {
+    "models/xgboost_full_climate_final_all_154_seed_42.json": "563214bc183cbf13e7468ec6e66ac4b262728b39f8f710a81198af58d329e14f",
+    "models/configs/xgboost_full_climate_final_all_154_seed_42.json": "3862cd9ded2a83cc5415b02be8c57e0f44d357e00d56eb300d182f8947401c76",
+    "models/lstm_full_climate_final_all_154_seed_42.pt": "7d5934c1060f12d84b36f9afe38158641aca03989705bf528bcf93c8b80a35fe",
+    "models/configs/lstm_full_climate_final_all_154_seed_42.json": "3f6031de987ace38d8b81cbdb53cee1ad2fc6d4c5b8b3c7896b61f1fbb603165"
+  },
+  "model_hashes_unchanged": true,
+  "source_hashes": {
+    "core_1999_2026_06.csv": "05b58fa6f5ab67d7ba2fc21909955bf659a09a4f804dcabc06901ab01ba1f199",
+    "primary_2002_2026_06.csv": "5948baba7a0a03aee3f78c6ef10de3b46b1136741fec77bb82cfbce7ab63357a"
+  },
+  "target_months": [
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+  ],
+  "limitations": [
+    "Six monthly observations are a small autocorrelated diagnostic, not proof of broad generalization.",
+    "Current revised source snapshots are used; historical publication-time availability is not reconstructed.",
+    "This supplement does not replace or enlarge the 285-month main training-source period."
+  ]
+}

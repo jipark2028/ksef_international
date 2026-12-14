@@ -1,0 +1,101 @@
+{
+  "verified_on_kst": "2026-11-21",
+  "status": "Research design and source feasibility verified; no local exposure areas or flood probabilities computed.",
+  "recommendation": "A local Incheon monthly sea-level prediction plus separately sourced regional SSP exposure assessment is a stronger and more coherent research extension than attaching an Incheon flood map to global AI forecasts.",
+  "candidate_research_question": "Do global temperature and ice-sheet variables improve Incheon monthly relative sea-level prediction beyond local history and seasonality, and which selected coastal assets have the least elevation or protection margin under independently specified regional sea-level scenarios?",
+  "two_options": [
+    {
+      "name": "Keep completed global experiment and add regional exposure as a separate stage",
+      "use": "Global AI provides short-term climate-system context; official regional SSP projections provide local long-term water-level increments.",
+      "restriction": "Do not add the global monthly AI output to an Incheon DEM or extrapolate it mechanically to 2050/2100. It is not a local flood height."
+    },
+    {
+      "name": "Regional monthly ML with a local tide-gauge target",
+      "use": "Use Incheon PSMSL/KHOA monthly relative sea level as the target, compare local seasonal and lagged-history baselines with global-variable additions, and retain an independent long-term SSP exposure stage.",
+      "advantage": "The learned target now directly matches the city and permits an explicit test of whether temperature and ice add local predictive skill.",
+      "restriction": "Monthly mean predictions describe background sea level, not storm surge peaks or operational flood-warning probabilities."
+    }
+  ],
+  "verified_sources": [
+    {
+      "role": "Local monthly target",
+      "provider": "PSMSL; data authority KHOA",
+      "url": "https://psmsl.org/data/obtaining/stations/956.php",
+      "download_url": "https://psmsl.org/data/obtaining/rlr.monthly.data/956.rlrdata",
+      "station": "INCHEON, station 956, 37.451944 N / 126.592222 E",
+      "coverage": "1960-2024, 65 calendar years; official station page rounds RLR completeness to 97%",
+      "last_update": "2026-04-10",
+      "notes": "Station documentation records 1974 relocation, a new gauge in 1998/1999 and an April 2026 update of the entire dataset to L2 quality-controlled data. Preserve missing values and quality flags. Current exact overlap and unflagged sample counts have not been recomputed.",
+      "datum": "Use the RLR series for time-series analysis. RLR is a local reference with an arbitrary offset near 7000 mm; it is not terrain elevation or geocentric ocean height. Relative tide-gauge observations can include vertical land movement.",
+      "datum_documentation": "https://psmsl.org/data/obtaining/rlr.diagrams/956.php",
+      "datum_current_detail": "Current RLR diagram: RLR is 13.700 m below primary TGBM, and metric values need +2.380 m to refer to RLR. Those corrections are already represented in the downloaded RLR series and must not be applied a second time. Old station prose also contains an earlier 12.5 m statement; current datum history must be reconciled before terrain conversion."
+    },
+    {
+      "role": "Direct national monthly source and hourly/quality data",
+      "provider": "KHOA / Public Data Portal",
+      "url": "https://www.data.go.kr/data/15148147/fileData.do",
+      "description": "Incheon tide-gauge monthly mean sea-level table; free CSV with a Year column and January-December columns. The catalogue does not establish the complete historical coverage or height units in the parsed column definitions.",
+      "access_details": "The current KHOA download service offers past sea-level L2 hourly/monthly/annual data and mean-sea-level result tables but requires login for downloads.",
+      "access_url": "https://www.khoa.go.kr/oceandata/service/reference/distribution.do",
+      "publication_lag": "KHOA states that final quality-controlled statistical data normally become available after the 15th of the following month, sometimes later. A real-time forecast design must respect this lag.",
+      "quality_notes": "The service distinguishes poor-representativeness or gap-filled values. Catalogue notes describe parentheses and asterisk flags for different missing-data/interpolation conditions. Do not treat those markers as ordinary exact observations."
+    },
+    {
+      "role": "Independent long-term regional scenarios",
+      "provider": "KHOA current Ocean Data Integrated Platform",
+      "url": "https://www.khoa.go.kr/oceandata/oceaninfo/map.do?oceaninfoId=climate",
+      "coverage": "UI explicitly offers regional ocean-model future sea-level projections for 2015-2100 and SSP1-2.6, SSP2-4.5, SSP3-7.0, SSP5-8.5.",
+      "download": "UI exposes scenario-download and NetCDF metadata-download controls. Metadata/reference-period fields did not load in text view and no exact Incheon grid-cell series was downloaded or validated.",
+      "regional_summary_context_only": {"Yellow_Sea_SSP126_cm":45.8,"Yellow_Sea_SSP245_cm":57.5,"Yellow_Sea_SSP370_cm":70.4,"Yellow_Sea_SSP585_cm":80.8},
+      "restriction": "The summary totals are Yellow Sea regional values displayed by the portal, not Incheon-specific levels. Their reference period and statistical convention must be verified from the NetCDF/metadata before numerical use. No verified Incheon-specific 2030/2050/2100 increments are yet available in this brief.",
+      "portal_change": "The older oceangrid portal announces API termination on 2026-04-01 and redirects users to the newer oceandata service. Do not implement new data retrieval against obsolete oceangrid endpoints."
+    },
+    {
+      "role": "Official scenario context, not Incheon flood thresholds",
+      "provider": "MOF / KHOA press release, 2023-03-09",
+      "url": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=49514&menuSeq=971",
+      "verified": "Approximately 6 km regional ocean-climate model. For surrounding Korean seas, SSP1-2.6 gives about 20 cm by 2050 and 47 cm by 2100; SSP5-8.5 about 25 cm and 82 cm. These figures cannot be presented as an exact Incheon projection."
+    },
+    {
+      "role": "Elevation",
+      "provider": "NGII",
+      "url": "https://www.data.go.kr/data/15059920/fileData.do",
+      "verified": "Official DEM catalogue, free IMG product, updated as available. National platform download may require a large-file transfer program.",
+      "unverified": "Specific Incheon tile coverage, edition, cell size, vertical datum and vertical accuracy have not been selected or checked. Those properties determine whether submeter sea-level increments support asset-level conclusions."
+    },
+    {
+      "role": "Buildings, roads and reference terrain objects",
+      "provider": "NGII",
+      "url": "https://www.data.go.kr/data/15059719/fileData.do",
+      "verified": "Official Digital Map V2.0 includes geometry and attributes for point, line and polygon features; catalogue lists NGI, with source/map conversion tools available. Free attribution-required data.",
+      "limits": "Spatial selection and download through the national platform may require login and its transfer software. Exact asset layer dates, completeness and relevant coastal defense crest heights have not been verified."
+    },
+    {
+      "role": "Existing coastal hazard/exposure framework and reference layers",
+      "provider": "MOF coastal integrated map",
+      "url": "https://coast.mof.go.kr/map/map.do",
+      "verified": "Existing five-level coastal risk index includes hazard, exposure and vulnerability; its displayed sources include 2024 sea-level analysis, ADCIRC storm surge, buildings, roads, airports/industrial assets and 100 m population grids. Coastal maps include shoreline and elevation-related reference layers.",
+      "novelty_implication": "A colored local sea-level exposure map alone is not a new scientific contribution. Stronger contributions would test incremental global-variable prediction skill, quantify uncertainty/sensitivity, or compare asset/evacuation connectivity under explicit defense assumptions."
+    }
+  ],
+  "recommended_spatial_workflow": [
+    "Select one or two bounded sites (for example Songdo/Cheongna or an airport-adjacent coastal zone) without assuming that they are exposed.",
+    "Obtain and verify an official local ocean grid-cell scenario and its baseline/quantile/time definition for 2030/2050/2100 where supplied.",
+    "Harmonize DEM, tide-gauge benchmark, tidal reference and sea-level scenario increments to a common vertical reference; preserve uncertainty.",
+    "Apply a coastal-connectivity rule, not only elevation less than a water-level threshold. Evaluate verified coastal-defense assumptions and drainage limitations separately.",
+    "Overlay buildings, roads and selected infrastructure; report potentially exposed area, asset count, road length and access disconnection only after actual spatial computation.",
+    "Evaluate sensitivity to DEM error, scenario range, tide/surge choices and defense assumptions. Do not label a low-elevation static screen as flood probability."
+  ],
+  "planned_outputs_not_yet_results": [
+    "Local prediction skill and ablation table: local history/seasonality alone versus adding global temperature and ice.",
+    "Scenario-year-by-asset exposure matrix with uncertainty bands and data-quality flags.",
+    "Maps distinguishing ocean-connected potential exposure from isolated low-lying terrain.",
+    "Asset elevation/protection margin or access sensitivity summary, where surveyed height data permit it."
+  ],
+  "claims_to_avoid": [
+    "Incheon Airport, Cheongna or Songdo will be underwater by a named year without local data and hydraulic evidence.",
+    "A global one-month AI prediction is an Incheon flood level or a valid 2100 climate scenario.",
+    "Monthly mean sea-level forecasts by themselves provide operational storm-surge warnings.",
+    "Low terrain below a scenario threshold proves actual flooding, loss or casualty probability."
+  ]
+}
